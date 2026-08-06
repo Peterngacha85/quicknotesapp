@@ -70,7 +70,7 @@ export default function NotesScreen() {
     );
   }
 
-  if (isError) {
+  if (isError && !data) {
     return (
       <View style={styles.centered}>
         <Text style={styles.errorText}>Something went wrong loading your notes.</Text>

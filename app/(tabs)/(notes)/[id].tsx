@@ -147,7 +147,7 @@ export default function NoteDetailScreen() {
     );
   }
 
-  if (isError || !note) {
+  if (isError && !note) {
     return (
       <View style={styles.centered}>
         <Text style={styles.errorText}>Something went wrong loading this note.</Text>
@@ -156,6 +156,10 @@ export default function NoteDetailScreen() {
         </Pressable>
       </View>
     );
+  }
+
+  if (!note) {
+    return null;
   }
 
   return (
